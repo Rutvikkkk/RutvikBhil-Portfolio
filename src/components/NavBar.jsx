@@ -22,10 +22,26 @@ const NavBar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Smooth scroll handler for anchor links
+  const handleSmoothScroll = (e, link) => {
+    if (link.startsWith('#')) {
+      e.preventDefault();
+      const id = link.replace('#', '');
+      const target = document.getElementById(id);
+      if (target) {
+        // Adjust for fixed navbar height (change if your navbar height changes)
+        const navbar = document.querySelector('.navbar');
+        const navbarHeight = navbar ? navbar.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 10; // 10px extra offset
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
       <div className="inner">
-        <a href="#hero" className="logo">
+        <a href="#hero" className="logo" onClick={e => handleSmoothScroll(e, '#hero')}>
           Rutvik Bhil
         </a>
 
@@ -33,7 +49,7 @@ const NavBar = () => {
           <ul>
             {navLinks.map(({ link, name }) => (
               <li key={name} className="group">
-                <a href={link}>
+                <a href={link} onClick={e => handleSmoothScroll(e, link)}>
                   <span>{name}</span>
                   <span className="underline" />
                 </a>
@@ -42,7 +58,7 @@ const NavBar = () => {
           </ul>
         </nav>
 
-        <a href="#contact" className="contact-btn group">
+        <a href="#contact" className="contact-btn group" onClick={e => handleSmoothScroll(e, '#contact')}>
           <div className="inner">
             <span>Contact me</span>
           </div>

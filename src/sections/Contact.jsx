@@ -3,6 +3,7 @@ import emailjs from "@emailjs/browser";
 
 import ContactExperience from "../components/models/contact/ContactExperience";
 import { motion } from "framer-motion";
+import { InView } from 'react-intersection-observer';
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -108,7 +109,13 @@ const Contact = () => {
           </div>
           <div className="xl:col-span-7 min-h-96">
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
+              <InView threshold={0.25} triggerOnce>
+                {({ inView, ref }) => (
+                  <div ref={ref} style={{ width: '100%', height: '100%' }}>
+                    {inView ? <ContactExperience /> : <div className="w-full h-full flex-center"><p>Loading 3D model...</p></div>}
+                  </div>
+                )}
+              </InView>
             </div>
           </div>
         </div>
