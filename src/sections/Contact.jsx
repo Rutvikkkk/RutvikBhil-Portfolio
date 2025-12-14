@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 import ContactExperience from "../components/models/contact/ContactExperience";
-import { motion } from "framer-motion";
-import { InView } from 'react-intersection-observer';
+// import { motion } from "framer-motion";
+import { InView } from "react-intersection-observer";
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -43,9 +43,11 @@ const Contact = () => {
   return (
     <section id="contact" className="min-h-screen flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
-     
-       <h2 className="font-semibold md:text-5xl text-3xl text-center mb-2">  Get in Touch – Let’s Connect</h2>
-       
+        <h2 className="font-semibold md:text-5xl text-3xl text-center mb-2">
+          {" "}
+          Get in Touch – Let’s Connect
+        </h2>
+
         <div className="grid-12-cols mt-16">
           <div className="xl:col-span-5">
             <div className="flex-center card-border rounded-xl p-10">
@@ -111,8 +113,14 @@ const Contact = () => {
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
               <InView threshold={0.25} triggerOnce>
                 {({ inView, ref }) => (
-                  <div ref={ref} style={{ width: '100%', height: '100%' }}>
-                    {inView ? <ContactExperience /> : <div className="w-full h-full flex-center"><p>Loading 3D model...</p></div>}
+                  <div ref={ref} style={{ width: "100%", height: "100%" }}>
+                    {inView ? (
+                      <ContactExperience />
+                    ) : (
+                      <div className="w-full h-full flex-center">
+                        <p>Loading 3D model...</p>
+                      </div>
+                    )}
                   </div>
                 )}
               </InView>

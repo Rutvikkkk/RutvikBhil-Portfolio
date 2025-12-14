@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="flex flex-col justify-center">
           <a
-            href="/Rutvik-Bhil-Resume.pdf"
+            href="/Rutvik_Resume.pdf"
             download
             className="text-blue-400 hover:underline hover:text-blue-600 font-semibold transition"
           >
@@ -21,9 +21,11 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="icon"
-              title={socialImg.name.charAt(0).toUpperCase() + socialImg.name.slice(1)}
+              title={
+                socialImg.name.charAt(0).toUpperCase() + socialImg.name.slice(1)
+              }
             >
-              <img src={socialImg.imgPath} alt={socialImg.name + ' icon'} />
+              <img src={socialImg.imgPath} alt={socialImg.name + " icon"} />
             </a>
           ))}
         </div>
