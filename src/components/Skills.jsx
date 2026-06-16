@@ -81,19 +81,32 @@ const Skills = () => {
     </div>
 
     <motion.div
-      className="mt-8 p-6 bg-gray-900/50 rounded-xl border border-gray-800 backdrop-blur-sm"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: activeSkill !== null ? 1 : 0 }}
-      transition={{ duration: 0.3 }}
+      className="mt-8 p-6 bg-gray-900/30 rounded-xl border border-gray-850 backdrop-blur-sm min-h-[140px] flex items-center justify-center transition-all duration-300"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
     >
-      {activeSkill !== null ? (
-        <div className="text-center">
-          <h3 className="text-2xl font-bold text-cyan-400 mb-2">{skills[activeSkill].name}</h3>
-          <p className="text-gray-300">{getSkillDescription(skills[activeSkill].name)}</p>
-        </div>
-      ) : (
-        <p className="text-center text-gray-500">Hover over a skill to learn more</p>
-      )}
+      <motion.div 
+        key={activeSkill !== null ? activeSkill : "default"}
+        initial={{ opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+        className="text-center w-full"
+      >
+        {activeSkill !== null ? (
+          <div>
+            <h3 className="text-2xl font-bold text-cyan-400 mb-2">{skills[activeSkill].name}</h3>
+            <p className="text-gray-300 max-w-2xl mx-auto">{getSkillDescription(skills[activeSkill].name)}</p>
+          </div>
+        ) : (
+          <div>
+            <h3 className="text-xl font-bold text-gray-400 mb-2">Technical Expertise</h3>
+            <p className="text-gray-500 max-w-2xl mx-auto">
+              Hover over or click any skill card above to learn more about my experience and how I apply these technologies to design and build professional production applications.
+            </p>
+          </div>
+        )}
+      </motion.div>
     </motion.div>
   </div>
 </section>

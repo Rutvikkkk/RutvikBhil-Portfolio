@@ -1,12 +1,16 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
+import { useInView } from "react-intersection-observer";
 
 import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
+  const { ref, inView } = useInView({
+    threshold: 0.1,
+  });
+
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
@@ -16,7 +20,7 @@ const Hero = () => {
   });
 
   return (
-    <section id="hero" className="relative overflow-hidden">
+    <section id="hero" ref={ref} className="relative overflow-hidden">
       <div className="absolute top-0 left-0 z-10">
         <img src="/images/bg.png" alt="" />
       </div>
@@ -66,12 +70,18 @@ const Hero = () => {
         {/* RIGHT: 3D Model or Visual */}
         <figure>
           <div className="hero-3d-layout">
-            <HeroExperience />
+            {inView ? (
+              <HeroExperience />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-white-50/20">
+                <p>Loading 3D scene...</p>
+              </div>
+            )}
           </div>
         </figure>
       </div>
 
-  
+
     </section>
   );
 };
