@@ -50,69 +50,63 @@ const AppShowcase = () => {
           A mix of client work and the product I build day-to-day as a frontend developer.
         </p>
 
-        <div className="showcaselayout">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mt-8">
           <div
             ref={featuredRef}
-            className="first-project-wrapper cursor-pointer"
+            className="project cursor-pointer"
             onClick={() => navigate("/project/simplifyte-app")}
             title="View Simplifyte App project details"
           >
-            <div className="image-wrapper bg-[#0b1220]">
-              <img src="/images/project-simplifyte-app.png" alt="Simplifyte workflow management app dashboard" />
+            <div className="xl:h-[35vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden mb-5 bg-[#0b1220]">
+              <img src="/images/appsimplifyte.png" alt="Simplifyte workflow management app dashboard" className="w-full h-full object-cover object-top rounded-xl border border-white/10" />
             </div>
-            <div className="text-content">
-              <div className="badges">
-                <span className="badge">Production Product</span>
-                <span className="badge">Frontend Lead</span>
-              </div>
-              <h2>Simplifyte &mdash; Workflow Management SaaS</h2>
-              <p className="text-white-50 md:text-lg">
-                The core product I work on full-time. A centralized workspace for professional
-                service teams (CA firms, consultants, advocates, IT companies) to manage
-                projects, tasks, clients, documents, reminders and deadlines in one place.
-                I own the frontend architecture and build the features end-to-end.
-              </p>
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="badge">Production Product</span>
+              {/* <span className="badge">Frontend Lead</span> */}
             </div>
+            <h2 className="text-xl lg:text-2xl font-semibold mb-2 text-white">Simplifyte &mdash; Workflow Management SaaS</h2>
+            <p className="text-white-50 md:text-base">
+              The core product I work on full-time. A centralized workspace for professional
+              service teams. I own the frontend architecture and build features end-to-end.
+            </p>
           </div>
 
-          <div className="project-list-wrapper overflow-hidden">
-            <div
-              className="project cursor-pointer"
-              ref={cardARef}
-              onClick={() => navigate("/project/valleyview-homestay")}
-              title="View Valleyview Homestay project details"
-            >
-              <div className="image-wrapper bg-[#1a1a1a]">
-                <img src="/images/project-valleyview.jpg" alt="Valleyview Homestay website homepage" />
-              </div>
-              <div className="badges">
-                <span className="badge">Client Project</span>
-              </div>
-              <h2>Valleyview Homestay</h2>
-              <p className="text-white-50 md:text-base mt-2">
-                A booking-focused website built for a homestay client to showcase rooms,
-                amenities and drive direct reservations.
-              </p>
+          <div
+            className="project cursor-pointer"
+            ref={cardARef}
+            onClick={() => navigate("/project/valleyview-homestay")}
+            title="View Valleyview Homestay project details"
+          >
+            <div className="xl:h-[35vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden mb-5 bg-[#1a1a1a]">
+              <img src="/images/project-valleyview.jpg" alt="Valleyview Homestay website homepage" className="w-full h-full object-cover object-top rounded-xl border border-white/10" />
             </div>
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="badge">Client Project</span>
+            </div>
+            <h2 className="text-xl lg:text-2xl font-semibold mb-2 text-white">Valleyview Homestay</h2>
+            <p className="text-white-50 md:text-base">
+              A booking-focused website built for a homestay client to showcase rooms,
+              amenities and drive direct reservations.
+            </p>
+          </div>
 
-            <div
-              className="project cursor-pointer"
-              ref={cardBRef}
-              onClick={() => navigate("/project/simplifyte-website")}
-              title="View Simplifyte.com website details"
-            >
-              <div className="image-wrapper bg-[#f1f3f7]">
-                <img src="/images/project-simplifyte-web.jpg" alt="Simplifyte.com marketing website homepage" />
-              </div>
-              <div className="badges">
-                <span className="badge">Company Website</span>
-              </div>
-              <h2>Simplifyte.com &mdash; Marketing Site</h2>
-              <p className="text-white-50 md:text-base mt-2">
-                The public-facing marketing website for Simplifyte, built to explain the
-                product and convert visitors into signups.
-              </p>
+          <div
+            className="project cursor-pointer"
+            ref={cardBRef}
+            onClick={() => navigate("/project/simplifyte-website")}
+            title="View Simplifyte.com website details"
+          >
+            <div className="xl:h-[35vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden mb-5 bg-[#f1f3f7]">
+              <img src="/images/project-simplifyte-web.jpg" alt="Simplifyte.com marketing website homepage" className="w-full h-full object-cover object-top rounded-xl border border-white/10" />
             </div>
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="badge">Company Website</span>
+            </div>
+            <h2 className="text-xl lg:text-2xl font-semibold mb-2 text-white">Simplifyte.com &mdash; Marketing Site</h2>
+            <p className="text-white-50 md:text-base">
+              The public-facing marketing website for Simplifyte, built to explain the
+              product and convert visitors into signups.
+            </p>
           </div>
         </div>
       </div>

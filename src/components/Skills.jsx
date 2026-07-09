@@ -28,7 +28,7 @@ const Skills = () => {
   return (
    <section
   id="skills"
-  className="h-[90vh] w-full px-4 md:px-20 py-10 bg-gradient-to-b from-black to-gray-900 text-white scroll-mt-[10vh] flex items-center"
+  className="min-h-[90vh] w-full px-4 md:px-20 py-10 scroll-mt-[10vh] flex items-center"
 >
   <div className="max-w-7xl mx-auto w-full flex flex-col justify-center">
     <motion.h2
@@ -51,7 +51,7 @@ const Skills = () => {
         {skills.map((skill, index) => (
           <motion.div
             key={index}
-            className={`min-w-[150px] h-[180px] ${skill.color} rounded-2xl shadow-lg flex flex-col items-center justify-center text-center p-4 snap-center cursor-pointer border border-gray-800 hover:border-cyan-400/30 transition-all relative`}
+            className={`min-w-[150px] h-[180px] ${skill.color} backdrop-blur-md bg-white/[0.02] rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex flex-col items-center justify-center text-center p-4 snap-center cursor-pointer border border-white/5 hover:bg-white/[0.05] hover:border-white/20 hover:shadow-[0_0_30px_rgba(255,255,255,0.03)] transition-all relative group`}
             whileHover={{ scale: 1.05, y: -5 }}
             whileTap={{ scale: 0.98 }}
             onHoverStart={() => setActiveSkill(index)}
@@ -76,12 +76,12 @@ const Skills = () => {
       </div>
 
       {/* Edge fade for aesthetics */}
-      <div className="absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-black to-transparent pointer-events-none" />
-      <div className="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-black to-transparent pointer-events-none" />
+      <div className="absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-[#050505] to-transparent pointer-events-none" />
+      <div className="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-[#050505] to-transparent pointer-events-none" />
     </div>
 
     <motion.div
-      className="mt-8 p-6 bg-gray-900/50 rounded-xl border border-gray-800 backdrop-blur-sm"
+      className="mt-8 p-6 bg-white/[0.02] rounded-2xl border border-white/10 backdrop-blur-md shadow-2xl"
       initial={{ opacity: 0 }}
       animate={{ opacity: activeSkill !== null ? 1 : 0 }}
       transition={{ duration: 0.3 }}
