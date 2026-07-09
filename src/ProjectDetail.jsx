@@ -4,9 +4,9 @@ const projectDetails = {
   'simplifyte-app': {
     title: 'Simplifyte — Workflow Management SaaS',
     tagline: 'The core product I work on full-time as a frontend developer.',
-    liveUrl: 'https://simplifyte.com',
-    liveLabel: 'Visit simplifyte.com',
-    badges: ['Production Product', 'Frontend Lead'],
+    liveUrl: 'https://app.simplifyte.com',
+    liveLabel: 'Visit app.simplifyte.com',
+    badges: ['Production Product'],
     description: `
 Simplifyte is a workflow management SaaS product built for professional service teams —
 CA firms, consultants, advocates, IT companies, and other service-based businesses.
@@ -29,7 +29,6 @@ into their work.
 - Document storage and organization per client/project
 
 👨‍💻 My Role
-- Own the frontend architecture and lead frontend development
 - Build and maintain core product features end-to-end
 - Work closely with design and backend to ship a fast, reliable UI
 - Focus on usability for non-technical, deadline-driven service teams
@@ -113,37 +112,44 @@ const ProjectDetail = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-start bg-black text-white px-6 py-16">
-      <div className="w-full max-w-4xl">
+    <div className="min-h-screen relative overflow-hidden flex flex-col items-center justify-start text-white px-6 py-16">
+      {/* Background Glowing Orbs */}
+      <div className="absolute top-0 left-0 w-full h-full z-0 overflow-hidden pointer-events-none fixed">
+        <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-blue-600/10 blur-[120px] rounded-full" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-500/10 blur-[100px] rounded-full" />
+      </div>
+
+      <div className="w-full max-w-4xl relative z-10 mt-10">
         <button
-          className="mb-8 px-4 py-2 bg-black-200 hover:bg-black-50 transition rounded-lg text-white-50 hover:text-white text-sm font-medium"
+          className="mb-10 px-5 py-2.5 backdrop-blur-md bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] hover:border-white/20 hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all duration-300 rounded-full text-white-50 hover:text-white text-sm font-medium flex items-center gap-2"
           onClick={() => navigate(-1)}
         >
-          ← Back
+          <span aria-hidden="true">←</span> Back
         </button>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-5">
           {project.badges.map((b) => (
             <span key={b} className="badge">{b}</span>
           ))}
         </div>
 
-        <h1 className="text-3xl md:text-5xl font-bold mb-3">{project.title}</h1>
-        <p className="text-white-50 text-lg mb-8">{project.tagline}</p>
+        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">{project.title}</h1>
+        <p className="text-white-50 md:text-xl text-lg mb-12 max-w-2xl">{project.tagline}</p>
 
         {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mb-10 px-5 py-3 bg-white text-black font-semibold rounded-lg hover:bg-white-50 transition-colors"
+            className="inline-flex items-center gap-2 mb-12 px-6 py-4 rounded-full bg-white/[0.03] border border-white/20 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-all duration-500 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:border-white/40 group overflow-hidden relative"
           >
-            {project.liveLabel}
-            <span aria-hidden="true">↗</span>
+            <div className="absolute inset-0 bg-white group-hover:scale-150 rounded-full transition-transform duration-500 ease-out origin-center scale-0 z-0"></div>
+            <span className="font-semibold tracking-wide relative z-10 transition-colors duration-500 group-hover:text-black">{project.liveLabel}</span>
+            <span aria-hidden="true" className="relative z-10 transition-colors duration-500 group-hover:text-black">↗</span>
           </a>
         )}
 
-        <pre className="whitespace-pre-wrap text-base md:text-lg leading-relaxed bg-black-100 border border-black-50 rounded-xl p-6 md:p-8">
+        <pre className="whitespace-pre-wrap font-sans text-base md:text-lg leading-relaxed text-white/90 backdrop-blur-xl bg-white/[0.02] border border-white/10 rounded-3xl p-8 md:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
           {project.description.trim()}
         </pre>
       </div>

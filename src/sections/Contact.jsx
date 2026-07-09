@@ -111,7 +111,7 @@ const Contact = () => {
           </div>
           <div className="xl:col-span-7 min-h-96">
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-              <InView threshold={0.25} triggerOnce>
+              <InView rootMargin="1000px 0px" triggerOnce>
                 {({ inView, ref }) => (
                   <div ref={ref} style={{ width: "100%", height: "100%" }}>
                     {inView ? (

@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="flex flex-col justify-center">
           <a
-            href="/Rutvik_Resume.pdf"
+            href="/Rutvik_Bhil_Resume.pdf"
             download
             className="text-blue-400 hover:underline hover:text-blue-600 font-semibold transition"
           >
