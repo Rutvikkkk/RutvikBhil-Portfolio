@@ -174,18 +174,13 @@ section {
     }
 
     .first-project-wrapper {
-      @apply flex flex-col justify-between xl:w-[60%] min-h-0 flex-grow;
+      @apply flex flex-col justify-start xl:w-[60%] min-h-0;
 
       .image-wrapper {
-        @apply xl:h-[85vh] md:h-[60vh] h-96 relative;
-
-        @screen sm {
-          position: static !important;
-        }
+        @apply flex items-center justify-center bg-black-100 rounded-xl p-4 md:p-6;
 
         img {
-          @apply w-full h-full object-cover rounded-xl;
-          @screen xl { @apply absolute inset-0; }
+          @apply w-full h-auto object-contain rounded-lg border border-black-50;
         }
       }
 
@@ -210,17 +205,181 @@ section {
       @apply flex md:flex-row flex-col xl:flex-col gap-10 xl:w-[40%];
 
       .image-wrapper {
-        @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl xl:px-5 2xl:px-12 py-0;
+        @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden;
       }
 
       img {
-        @apply w-full h-full object-contain rounded-xl;
+        @apply w-full h-full object-cover object-top rounded-xl border border-black-50;
       }
 
       h2 {
         @apply text-lg md:text-xl lg:text-2xl font-semibold mt-5;
       }
     }
+
+    .badge {
+      @apply bg-black-200 text-white-50 text-xs md:text-sm px-3 py-1 rounded-full border border-black-50;
+    }
+
+    .project {
+      @apply transition-transform duration-300 hover:-translate-y-1;
+    }
+
+    .first-project-wrapper {
+      @apply transition-transform duration-300;
+    }
+  }
+
+  /* Browser mockup cards (used in place of real screenshots) */
+  .browser-mock {
+    @apply w-full h-full flex flex-col rounded-xl overflow-hidden border border-black-50;
+    background: #16161c;
+  }
+
+  .browser-mock-bar {
+    @apply flex items-center gap-2 px-3 py-2 flex-none;
+    background: #1f1f27;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .browser-mock-bar .dot {
+    @apply w-2.5 h-2.5 rounded-full inline-block;
+  }
+
+  .browser-mock-url {
+    @apply ml-3 text-[11px] md:text-xs text-white-50 bg-black-100 rounded-full px-3 py-1 truncate;
+  }
+
+  .browser-mock-body {
+    @apply flex-1 min-h-0 p-3 md:p-4 overflow-hidden;
+    background:
+      radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+      #101014;
+  }
+
+  /* Simplifyte app-style dashboard mock */
+  .mock-app-shell {
+    @apply w-full h-full flex rounded-lg overflow-hidden;
+    background: #0c0c10;
+  }
+
+  .mock-sidebar {
+    @apply hidden md:flex flex-col gap-2 p-3 flex-none;
+    width: 26%;
+    background: #131318;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mock-logo {
+    @apply text-white text-sm font-semibold mb-3;
+  }
+
+  .mock-nav-item {
+    @apply text-white-50 text-xs px-2 py-1.5 rounded-md;
+  }
+
+  .mock-nav-item.active {
+    background: color-mix(in srgb, var(--accent) 35%, transparent);
+    color: white;
+  }
+
+  .mock-main {
+    @apply flex-1 p-3 md:p-4 flex flex-col gap-3 min-w-0;
+  }
+
+  .mock-topbar {
+    @apply flex items-center justify-between;
+  }
+
+  .mock-title {
+    @apply text-white text-sm md:text-base font-semibold;
+  }
+
+  .mock-avatar {
+    @apply w-6 h-6 rounded-full flex-none;
+    background: var(--accent);
+  }
+
+  .mock-stat-row {
+    @apply flex gap-2 md:gap-3;
+  }
+
+  .mock-stat {
+    @apply flex-1 rounded-lg px-3 py-2 text-white-50 text-[10px] md:text-xs flex flex-col gap-1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    span {
+      @apply text-white text-base md:text-lg font-bold;
+    }
+  }
+
+  .mock-board {
+    @apply flex-1 grid grid-cols-3 gap-2 md:gap-3 min-h-0;
+  }
+
+  .mock-column {
+    @apply rounded-lg p-2 flex flex-col gap-2;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mock-col-title {
+    @apply text-white-50 text-[9px] md:text-[11px] font-semibold uppercase tracking-wide mb-1;
+  }
+
+  .mock-card {
+    @apply rounded-md h-6 md:h-8;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Marketing-site style mock (Valleyview / Simplifyte website) */
+  .mock-site {
+    @apply w-full h-full flex flex-col gap-3;
+  }
+
+  .mock-hero-img {
+    @apply w-full rounded-lg flex-none;
+    height: 45%;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, transparent), rgba(255, 255, 255, 0.05));
+  }
+
+  .mock-line {
+    @apply rounded-full;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .mock-line.tall {
+    height: 16px;
+  }
+
+  .mock-line.short {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .mock-gallery {
+    @apply grid grid-cols-3 gap-2 flex-1;
+  }
+
+  .mock-thumb {
+    @apply rounded-md;
+    background: color-mix(in srgb, var(--accent) 25%, rgba(255, 255, 255, 0.05));
+  }
+
+  .mock-feature-grid {
+    @apply grid grid-cols-3 gap-2 flex-1;
+  }
+
+  .mock-feature {
+    @apply rounded-lg;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mock-cta {
+    @apply self-start text-[10px] md:text-xs font-semibold px-3 py-1.5 rounded-full text-black flex-none;
+    background: var(--accent);
   }
 
   .cta-wrapper {
