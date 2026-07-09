@@ -1,76 +1,94 @@
 import { useParams, useNavigate } from 'react-router-dom';
 
 const projectDetails = {
-  quickshop: {
-    title: '🛍️ QuickShop – Smart & Simple E-commerce Solution',
-    image: '/images/quickshop2.png',
+  'simplifyte-app': {
+    title: 'Simplifyte — Workflow Management SaaS',
+    tagline: 'The core product I work on full-time as a frontend developer.',
+    liveUrl: 'https://simplifyte.com',
+    liveLabel: 'Visit simplifyte.com',
+    badges: ['Production Product', 'Frontend Lead'],
     description: `
-QuickShop is a modern and lightweight e-commerce web application built to deliver a seamless online shopping experience for both buyers and administrators. Ideal for small businesses or as a portfolio showcase.
+Simplifyte is a workflow management SaaS product built for professional service teams —
+CA firms, consultants, advocates, IT companies, and other service-based businesses.
 
-🔧 Key Features
+It brings projects, tasks, clients, reminders, documents, events, communication, and
+deadlines into one centralized workspace, replacing scattered tools, spreadsheets,
+chats, and manual follow-ups with a single system that gives teams clear visibility
+into their work.
 
-🛒 Customer Side:
-- Homepage with featured products and categories
-- Product listings with search and filter
-- Detailed product pages with images and pricing
-- Cart system with live pricing updates
-- Smooth checkout process
-- User order history
-- Auth system (JWT)
+🎯 What it solves
+- Reduces confusion across teams juggling multiple clients and deadlines
+- Improves accountability by tracking who owns what and when it's due
+- Helps teams complete client work faster with clarity instead of chaos
 
-🛠️ Admin Side:
-- Add/edit/delete products
-- Update order statuses
-- Admin dashboard 
+🔧 Core Modules
+- Project & task management with status tracking
+- Client workspace with history and related documents
+- Reminders, events, and deadline tracking
+- Team communication tied directly to work items
+- Document storage and organization per client/project
 
-🖥️ Tech Stack:
-React.js, Tailwind CSS, React Router, Node.js, Express.js, MongoDB, JWT
+👨‍💻 My Role
+- Own the frontend architecture and lead frontend development
+- Build and maintain core product features end-to-end
+- Work closely with design and backend to ship a fast, reliable UI
+- Focus on usability for non-technical, deadline-driven service teams
+
+🖥️ Tech Stack
+React.js, Tailwind CSS, REST APIs, modern component-driven frontend architecture
     `
   },
-  'email-verification': {
-    title: '✅ Email Verification Tool – Accurate & Fast Email Validator',
-    image: '/images/project22.png',
+  'valleyview-homestay': {
+    title: 'Valleyview Homestay',
+    tagline: 'A booking-focused website built for a homestay client.',
+    liveUrl: 'https://valleyviewhomestay.com',
+    liveLabel: 'Visit valleyviewhomestay.com',
+    badges: ['Client Project'],
     description: `
-The Email Verification Tool is a web-based utility designed to validate email addresses in real-time before use in marketing, registration, or communication. It reduces bounce rates and improves data quality.
+Valleyview Homestay is a marketing and booking website I built for a homestay client to
+help them showcase their property and convert visitors into direct bookings, reducing
+reliance on third-party listing platforms.
 
 🔧 Key Features
-- Live Email Verification with instant results
-- Validity, MX, and Format checks
-- Disposable Email Detection
-- Clean and responsive UI/UX
-- Copyable Results with status badges
+- Clean, image-led homepage showcasing rooms and amenities
+- Room/property detail sections with photo galleries
+- Booking/enquiry flow to capture direct reservations
+- Fully responsive design for mobile-first browsing
+- Fast load times and SEO-friendly structure for local search
 
-👨‍💻 My Role:
-- Built a responsive React UI
-- Integrated verification API using Axios
-- Handled real-time result rendering, loading, and error states
-- Created reusable components (input, form, result)
+👨‍💻 My Role
+- Designed and built the full website from scratch for the client
+- Handled end-to-end frontend development and deployment
+- Worked directly with the client on content, structure, and revisions
 
-🖥️ Tech Stack:
-React.js, Tailwind CSS, Axios
+🖥️ Tech Stack
+React.js, Tailwind CSS, responsive design
     `
   },
-  'shopify-scraper': {
-    title: '🛍️ Shopify Product Scraper – Extract Any Store’s Product Data Easily',
-    image: '/images/project33.png',
+  'simplifyte-website': {
+    title: 'Simplifyte.com — Marketing Website',
+    tagline: 'The public-facing marketing site for the Simplifyte product.',
+    liveUrl: 'https://simplifyte.com',
+    liveLabel: 'Visit simplifyte.com',
+    badges: ['Company Website'],
     description: `
-A developer utility tool to scrape product data from any public Shopify-powered store. Useful for competitive analysis, quick product imports, or research.
+The marketing website for Simplifyte — built to explain the product to professional
+service teams (CA firms, consultants, advocates, IT companies) and convert visitors
+into signups/demos.
 
 🔧 Key Features
-- Input any Shopify store domain
-- Fetch product data from products.json API
-- Instantly display title, price, and images
-- Copy or Export product data (CSV/JSON - if implemented)
-- Minimal, clean UI for quick use
+- Clear product messaging and feature breakdown for a non-technical audience
+- Responsive landing page optimized for conversions
+- Sections covering use cases across different service industries
+- Fast, lightweight build for good performance and SEO
 
-👨‍💻 My Role:
-- Designed a modern, functional UI in React
-- Integrated scraping logic via REST API
-- Implemented dynamic rendering, loading states, and error boundaries
-- Added search/filtering of products
+👨‍💻 My Role
+- Built the frontend of the marketing site
+- Translated product positioning into a clean, conversion-focused layout
+- Ensured consistency with the in-app product design language
 
-🖥️ Tech Stack:
-React.js, Tailwind CSS, Node.js or third-party API
+🖥️ Tech Stack
+React.js, Tailwind CSS
     `
   }
 };
@@ -82,10 +100,10 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-white bg-zinc-900">
+      <div className="min-h-screen flex flex-col items-center justify-center text-white bg-black">
         <h1 className="text-3xl font-bold mb-4">Project Not Found</h1>
         <button
-          className="mt-4 px-6 py-2 bg-blue-600 hover:bg-blue-700 transition rounded text-white"
+          className="mt-4 px-6 py-2 bg-white text-black hover:bg-white-50 transition rounded-lg font-semibold"
           onClick={() => navigate(-1)}
         >
           Go Back
@@ -96,21 +114,39 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-start bg-black text-white px-6 py-16">
-      <button
-        className="self-start mb-6 px-4 py-2 bg-blue-600 hover:bg-blue-700 transition rounded text-white"
-        onClick={() => navigate(-1)}
-      >
-        ← Back
-      </button>
-      <img
-        src={project.image}
-        alt={project.title}
-        className="w-full max-w-3xl rounded-xl mb-8 shadow-xl border border-zinc-800"
-      />
-      <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center text-blue-400">{project.title}</h1>
-      <pre className="whitespace-pre-wrap text-base md:text-lg leading-relaxed max-w-4xl bg-zinc-800 rounded-xl p-6 shadow-inner">
-        {project.description}
-      </pre>
+      <div className="w-full max-w-4xl">
+        <button
+          className="mb-8 px-4 py-2 bg-black-200 hover:bg-black-50 transition rounded-lg text-white-50 hover:text-white text-sm font-medium"
+          onClick={() => navigate(-1)}
+        >
+          ← Back
+        </button>
+
+        <div className="flex flex-wrap gap-2 mb-4">
+          {project.badges.map((b) => (
+            <span key={b} className="badge">{b}</span>
+          ))}
+        </div>
+
+        <h1 className="text-3xl md:text-5xl font-bold mb-3">{project.title}</h1>
+        <p className="text-white-50 text-lg mb-8">{project.tagline}</p>
+
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mb-10 px-5 py-3 bg-white text-black font-semibold rounded-lg hover:bg-white-50 transition-colors"
+          >
+            {project.liveLabel}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+
+        <pre className="whitespace-pre-wrap text-base md:text-lg leading-relaxed bg-black-100 border border-black-50 rounded-xl p-6 md:p-8">
+          {project.description.trim()}
+        </pre>
+      </div>
     </div>
   );
 };
